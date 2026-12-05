@@ -144,7 +144,7 @@ O sistema deve permitir ao funcionário inscrever um aluno (nome, email, telefon
 - Dado uma ligação de ativação com mais de 48 h, quando o aluno a abre e submete, então aparece "A ligação de ativação é inválida ou expirou. Contacte a receção." (caso-limite)
 
 ### RF20 — Registar pagamentos e ver estado da assinatura (Must · US-17)
-O sistema deve permitir ao funcionário registar o pagamento de um período de uma assinatura e mostrar o estado (Pendente, Ativa, Em atraso, Terminada). O valor do período é o preço mensal × meses da periodicidade × (1 − desconto).
+O sistema deve permitir ao funcionário registar o pagamento de um período de uma assinatura, regularizar a dívida de uma assinatura terminada por atraso, cancelar uma assinatura pendente e mostrar o estado (Pendente, Ativa, Em atraso, Terminada). O valor do período é o preço mensal × meses da periodicidade × (1 − desconto).
 - Dado uma assinatura pendente de um plano de 30 € por mês, com periodicidade trimestral e desconto de 10 %, quando o funcionário regista o pagamento, então o valor é 81,00 € e o estado passa a "Ativa".
 - Dado uma assinatura terminada, quando o funcionário tenta registar pagamento, então é recusado. (erro)
 - Dado um aluno com dívida por regularizar, quando o funcionário tenta criar nova assinatura, então é recusado com "O aluno tem uma dívida por regularizar." (erro)
@@ -300,11 +300,26 @@ Razão: ambíguo | não verificável | fora do âmbito | errado. -->
 
 ## 7. Inventário do protótipo
 
-<!-- Responsável: Duarte. Resposta ao feedback da E1: cada parte do protótipo ligada a um requisito ou marcada "descartar". -->
+Cada parte do protótipo existente fica ligada a um requisito ou marcada "Descartar".
 
 | Parte do protótipo | Requisito | Decisão |
 | --- | --- | --- |
-| | | Manter / Alterar / Descartar |
+| Login e papéis (aluno, funcionário, administrador) | RF25 | Alterar: passa a existir o papel instrutor (RF05, RF14) |
+| Ativação de conta por email (ligação válida 48 h) | RF19 | Manter |
+| Inscrição de aluno pelo funcionário | RF19 | Manter |
+| Gestão de alunos (pesquisa, edição, desativar, reativar, reenviar ativação) | RF26 | Manter |
+| Gestão de funcionários (só administrador) | RF23 | Manter |
+| Planos: nome, preço mensal, ativo | RF01 | Alterar: acrescenta o limite de aulas por semana |
+| Janelas horárias dos planos | — | Descartar (substituídas pelo limite de aulas por semana, US-01) |
+| Recusa "Fora do horário do plano" no leitor de QR | — | Descartar (deixa de existir com as janelas, US-01) |
+| Periodicidades e descontos | RF20 | Manter |
+| Assinaturas e estados (Pendente, Ativa, Em atraso, Terminada) | RF20 | Manter |
+| Pagamentos, regularização de dívida e cancelamento de assinatura pendente | RF20 | Manter |
+| Terminação automática de assinaturas (mais de 2 dias em atraso) | RF21 (US-18) | Manter |
+| Área do aluno (QR) | RF22 | Alterar: passa também a mostrar sessões, inscrição, lista de espera e ofertas (RF06 a RF09, RF12) |
+| Leitor de QR na entrada | RF13 (US-11) | Alterar: tem de passar a marcar presença na sessão |
+| Registo de entradas, saídas e recusas | RF24 | Manter |
+| Dashboard (assinaturas, dentro agora, recusas, alunos por plano, mudanças de plano, horas de pico) | RF27 | Alterar: acrescenta ocupação por aula e taxa de faltas (RF18) |
 
 ---
 
