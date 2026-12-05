@@ -123,7 +123,7 @@ quadrantChart
 ### 4.1 Contexto que condiciona a escolha
 
 1. **Os testes têm de ser desenhados antes do código**, a partir dos requisitos.
-2. **Calendário fixo:** E1 (22/11), E2 (27/11), E3 (18/12), sprint 1 (4/1 até à aula 11), pedido de mudança (13–14/1), sprint 2 (até 25/1), defesa (27–28/1).
+2. **Calendário fixo:** E1 (22/11), E2 (06/12), E3 (10/01/2027), sprint 1 (a partir de 11/01/2027), E4 (22/01/2027), pedido de mudança (13–14/1), sprint 2 (até 25/1), defesa (27–28/1).
 3. **Pedido de mudança garantido** a meio da construção, a absorver sem partir o que funciona.
 4. **O código é gerado por IA**, e a sua qualidade depende dos artefactos dados como contexto.
 5. **Já existe um protótipo** a modificar, por isso os testes de regressão são essenciais.
