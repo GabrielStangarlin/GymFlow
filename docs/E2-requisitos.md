@@ -294,7 +294,8 @@ Razão: ambíguo | não verificável | fora do âmbito | errado. -->
 
 | # | Proposta da IA (texto original) | Ferramenta e data | Razão | Decisão | Justificação / versão final | Autor |
 | --- | --- | --- | --- | --- | --- | --- |
-| IA-01 | | | | Rejeitado / Reescrito | | |
+| IA-01 | "O sistema deve gerir a lista de espera de forma justa e eficiente, notificando os alunos assim que surja uma vaga." | Claude Code (Sonnet 5.5), 05/12/2026 | Não verificável | Reescrito | "Justa" e "eficiente" não se testam, e "assim que" não tem tempo. Versão final (RF10 e RF11): quando uma vaga fica livre, o sistema envia email ao 1.º da lista, por ordem de chegada, em até 1 minuto, com prazo de 2 h; se não aceitar, passa ao seguinte, até alguém aceitar ou a lista acabar. | Duarte |
+| IA-02 | "O sistema deve permitir ao aluno cancelar a inscrição com uma antecedência razoável antes da aula." | Claude Code (Sonnet 5.5), 05/12/2026 | Ambíguo | Reescrito | "Antecedência razoável" tem leituras diferentes para o aluno, a receção e o dono. Versão final (RF09): o aluno cancela até 2 h antes do início; numa sessão das 16:00, às 14:00:00 é aceite e às 14:00:01 é recusado. | Duarte |
 
 ---
 
