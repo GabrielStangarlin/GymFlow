@@ -30,7 +30,7 @@ _Por preencher._
 
 ## 2. Requisitos funcionais
 
-RF01 a RF18 cobrem a parte nova (aulas, sessões, inscrições, lista de espera, presenças). RF19 a RF27 descrevem o que o protótipo já faz e ficam sob testes de regressão. Valores usados: oferta de vaga válida 2 h; cancelamento de inscrição até 2 h antes do início; faltas contam para o limite semanal; semana de segunda a domingo; fuso Europe/Lisbon.
+RF01 a RF18 e RF28 cobrem a parte nova (aulas, sessões, inscrições, lista de espera, presenças, lotação da sala). RF19 a RF27 descrevem o que o protótipo já faz e ficam sob testes de regressão. Valores usados: oferta de vaga válida 2 h; cancelamento de inscrição até 2 h antes do início; faltas contam para o limite semanal; semana de segunda a domingo; fuso Europe/Lisbon.
 
 ### RF01 — Gerir planos com limite semanal (Must · US-01)
 O sistema deve permitir ao funcionário criar e editar um plano com nome, preço mensal e limite de aulas por semana (inteiro igual ou superior a 1, ou "ilimitado"), e deixar de pedir ou aplicar janelas horárias.
@@ -121,8 +121,8 @@ O sistema deve permitir que o instrutor marque "Presente" num inscrito da sua se
 - Dado um aluno não inscrito, quando o instrutor tenta marcar presença, então é recusado. (erro)
 
 ### RF16 — Registar faltas no fim da sessão (Could · US-15)
-O sistema deve, até 5 minutos depois da hora de fim de uma sessão, marcar "Falta" nos inscritos sem presença.
-- Dado uma sessão das 10:00–11:00 com 10 inscritos e 8 presentes, quando chegam as 11:05, então os 2 restantes estão "Falta".
+O sistema deve, até 15 minutos depois da hora de fim de uma sessão (margem para atrasos de processamento), marcar "Falta" nos inscritos sem presença.
+- Dado uma sessão das 10:00–11:00 com 10 inscritos e 8 presentes, quando chegam as 11:15, então os 2 restantes estão "Falta".
 - Dado uma sessão cancelada, quando passa a hora de fim, então não é registada nenhuma falta. (caso-limite)
 
 ### RF17 — Inscrever e cancelar aluno a partir do CRM (Could · US-23)
@@ -188,6 +188,12 @@ O sistema deve permitir ao funcionário pesquisar alunos (nome, email ou NIF), e
 O sistema deve mostrar ao funcionário e ao administrador, no dashboard, o número de assinaturas ativas, em atraso e pendentes, os alunos dentro agora e as recusas do período (por omissão, os últimos 30 dias incluindo hoje).
 - Dado 2 assinaturas ativas, 1 em atraso e 1 pendente, quando o funcionário abre o dashboard, então vê 2, 1 e 1.
 - Dado uma recusa há 31 dias, quando o funcionário abre o dashboard sem filtro, então essa recusa não conta. (caso-limite)
+
+### RF28 — Recusar entrada por lotação máxima da sala (Must · US-11)
+O sistema deve recusar a entrada de um aluno quando já há 15 alunos dentro do ginásio (entradas registadas sem saída), e registar a recusa com o motivo "Lotação máxima".
+- Dado 14 alunos dentro, quando o funcionário lê o QR de um aluno com a assinatura em dia, então a entrada é aceite e passam a estar 15 dentro. (caso-limite)
+- Dado 15 alunos dentro, quando o funcionário lê o QR de outro aluno com a assinatura em dia, então a entrada é recusada com "Lotação máxima" e a recusa fica registada. (erro)
+- Dado 15 alunos dentro, quando um deles sai (leitura do QR de saída) e o funcionário lê o QR de outro aluno, então a entrada é aceite.
 
 ---
 
@@ -318,7 +324,7 @@ Cada parte do protótipo existente fica ligada a um requisito ou marcada "Descar
 | Pagamentos, regularização de dívida e cancelamento de assinatura pendente | RF20 | Manter |
 | Terminação automática de assinaturas (mais de 2 dias em atraso) | RF21 (US-18) | Manter |
 | Área do aluno (QR) | RF22 | Alterar: passa também a mostrar sessões, inscrição, lista de espera e ofertas (RF06 a RF09, RF12) |
-| Leitor de QR na entrada | RF13 (US-11) | Alterar: tem de passar a marcar presença na sessão |
+| Leitor de QR na entrada | RF13 e RF28 (US-11) | Alterar: tem de passar a marcar presença na sessão e a recusar acima de 15 alunos dentro |
 | Registo de entradas, saídas e recusas | RF24 | Manter |
 | Dashboard (assinaturas, dentro agora, recusas, alunos por plano, mudanças de plano, horas de pico) | RF27 | Alterar: acrescenta ocupação por aula e taxa de faltas (RF18) |
 
