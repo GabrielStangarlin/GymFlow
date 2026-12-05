@@ -253,15 +253,49 @@ _Por preencher._
 
 #### UC01 — Gerir aulas e sessões
 
-<!-- Responsável: Duarte. -->
+| | |
+| --- | --- |
+| Atores | Funcionário |
+| Objetivo | Criar uma aula, ter as sessões geradas e cancelar uma sessão. |
+| Pré-condições | Funcionário com sessão iniciada; pelo menos um instrutor com conta ativa. |
+| Pós-condições | Aula guardada com as sessões das 4 semanas seguintes; uma sessão cancelada fica "Cancelada" e as suas inscrições ficam canceladas. |
+| Requisitos | RF02, RF03, RF04 |
 
-_Por preencher._
+**Fluxo principal**
+1. O funcionário abre as aulas e escolhe "Nova aula".
+2. Indica modalidade, instrutor, dia da semana, hora de início, duração e lotação.
+3. O sistema valida os dados, guarda a aula e gera as sessões das 4 semanas seguintes.
+4. O sistema mostra a aula com a lista das suas sessões e datas.
+5. O funcionário escolhe uma sessão e "Cancelar sessão".
+6. O sistema marca a sessão "Cancelada", cancela as inscrições e deixa de a mostrar aos alunos.
+
+**Fluxos alternativos**
+- 2a. A lotação é inferior a 1: o sistema recusa e mostra "A lotação tem de ser 1 ou mais".
+- 2b. O instrutor tem a conta desativada: o sistema não o oferece na escolha.
+- 3a. A geração corre outra vez para a mesma aula: o sistema não cria sessões duplicadas.
+- 6a. A sessão já começou: o sistema recusa e mostra "A sessão já começou".
 
 #### UC02 — Inscrever-se numa sessão
 
-<!-- Responsável: Duarte. -->
+| | |
+| --- | --- |
+| Atores | Aluno |
+| Objetivo | Ver as sessões da semana e inscrever-se numa sessão com lugares livres, ou entrar na lista de espera de uma sessão cheia. |
+| Pré-condições | Aluno com sessão iniciada e assinatura em dia. |
+| Pós-condições | Aluno inscrito e a sessão com menos um lugar livre; ou aluno na lista de espera com a sua posição. |
+| Requisitos | RF06, RF07, RF08 |
 
-_Por preencher._
+**Fluxo principal**
+1. O aluno abre o horário da semana.
+2. O sistema mostra as sessões não canceladas, de segunda a domingo, com os lugares livres.
+3. O aluno escolhe uma sessão com lugares livres e clica "Inscrever".
+4. O sistema verifica a assinatura e o limite semanal, regista a inscrição e mostra "Inscrito" e menos um lugar livre.
+
+**Fluxos alternativos**
+- 3a. A sessão está cheia: o aluno clica "Entrar na lista de espera" e o sistema mostra a posição (ex.: "Posição na lista: 3.º").
+- 4a. Outro aluno ocupou a última vaga em simultâneo: o sistema mostra "Sessão cheia" e oferece a lista de espera (3a).
+- 4b. O aluno atingiu o limite semanal do plano: o sistema recusa e mostra "Limite semanal atingido".
+- 4c. A assinatura está em atraso: o sistema recusa e mostra "Pagamento em atraso".
 
 #### UC03 — Cancelar inscrição e reatribuir vaga
 
