@@ -178,7 +178,8 @@ Razão: ambíguo | não verificável | fora do âmbito | errado. -->
 
 | # | Proposta da IA (texto original) | Ferramenta e data | Razão | Decisão | Justificação / versão final | Autor |
 | --- | --- | --- | --- | --- | --- | --- |
-| IA-01 | | | | Rejeitado / Reescrito | | |
+| IA-03 | "Disponibilidade: ≥ 99,0 % por mês no horário de funcionamento (06:00–23:00). Verificação: monitor de disponibilidade em produção. Na demonstração não é verificável." | Claude Code, rascunho `e2_planeamento.md`; revisto e reescrito a 05/12/2026 | Não verificável | Reescrito | O requisito admite no próprio texto que não se consegue verificar na demonstração, e não há produção para medir. Versão final (RNF06): ≥ 99,0 % das verificações de 5 em 5 minutos, entre as 06:00 e as 23:00, nos 7 dias anteriores à defesa, com registo automático. | Miguel |
+| IA-04 | "Limite semanal: inscrições ativas + cancelamentos tardios + presenças do aluno na semana não podem exceder o limite do plano." | Claude Code, rascunho `e2_planeamento.md`; revisto e reescrito a 05/12/2026 | Errado | Reescrito | Somar inscrições e presenças conta duas vezes o aluno que se inscreve e comparece, e fecha a semana mais cedo do que o plano permite. Versão final (RN01): cada sessão da semana com inscrição ativa ou falta conta uma vez; as canceladas não contam. | Miguel |
 
 ---
 
