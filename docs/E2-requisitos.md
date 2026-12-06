@@ -22,9 +22,11 @@ REGRAS PARA TODOS (apagar este comentário na montagem final)
 
 ## 1. Introdução
 
-<!-- Responsável: Miguel. Máx. 5 linhas: objetivo do documento, ligação ao E1, convenções (MoSCoW, fuso Europe/Lisbon, "semana" = segunda a domingo). -->
-
-_Por preencher._
+Este documento especifica os requisitos do GymFlow, que evolui o protótipo existente, a partir da visão, do âmbito e das histórias de utilizador (US-xx) do E1.
+Cada requisito funcional (RF), não funcional (RNF) e regra de negócio (RN) tem identificador e critério de verificação, e liga-se a uma US e a um caso de uso (UC) na matriz da secção 5.
+As prioridades seguem o MoSCoW (Must, Should, Could, Won't), como no E1.
+Todas as datas e horas usam o fuso Europe/Lisbon, e "semana" é de segunda-feira a domingo.
+Os exemplos usam apenas dados fictícios.
 
 ---
 
