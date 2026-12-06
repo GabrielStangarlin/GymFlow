@@ -195,6 +195,8 @@ Razão: ambíguo | não verificável | fora do âmbito | errado. -->
 
 ## 8. Declaração de uso de IA
 
-<!-- Responsável: Miguel. Ferramentas usadas, para quê, e como foi revisto o que a IA produziu. Máx. 5 linhas. -->
-
-_Por preencher._
+Usámos o Claude Code (modelos Claude da Anthropic) para o protótipo e para rascunhar e rever documentos e código do projeto; os commits com essa colaboração têm a linha "Co-Authored-By".
+Na E2, a IA propôs requisitos e textos-base, e cada elemento reviu e reescreveu o que ia para o documento.
+Os requisitos que rejeitámos ou reescrevemos estão na secção 6, com o texto original, a ferramenta, a data e a razão.
+Cada secção foi revista por outro elemento do grupo através de PR, e só o que foi revisto entra na `main`.
+Todos os dados usados com a IA são fictícios.
