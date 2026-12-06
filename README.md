@@ -1,6 +1,6 @@
 # GymFlow
 
-CRM para ginásios: inscrição de alunos, planos com horários e periodicidades, assinaturas e pagamentos, controlo de entradas e saídas por QR code e dashboard de ocupação. Os alunos ativam a conta por email e apresentam o QR à receção; o staff lê-o com a câmara.
+CRM para ginásios: inscrição de alunos, planos com limite de aulas por semana e periodicidades, aulas de grupo com inscrição e lista de espera, assinaturas e pagamentos, controlo de entradas e saídas por QR code e dashboard de ocupação. Os alunos ativam a conta por email e apresentam o QR à receção; o staff lê-o com a câmara.
 
 ## Ferramentas de IA
 
