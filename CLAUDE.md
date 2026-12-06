@@ -1,3 +1,32 @@
+# GymFlow — convenções do projeto (para todos os elementos e os seus agentes de IA)
+
+Projeto da UC de Engenharia de Software (ISTEC 2026/2027). Grupo: Duarte Caramelo, Gabriel Stangarlin, Miguel Duarte. A equipa humana decide; a IA propõe.
+
+## Fase e calendário
+- E2 Requisitos 6/12 · E3 Design e testes 10/1 · sprint 1 a partir de 11/1 · pedido de mudança na sessão 11 · E4 22/1. Entrega = o que está na `main` às 23h59 do dia do prazo.
+- **Até ao sprint 1 não se escreve código novo.** O protótipo foi gerado antes da especificação (custou 2 valores no E1): cada parte tem de estar ligada a requisitos e testes, ou ser descartada (ver o inventário em `docs/requisitos.md`).
+
+## Documentos
+- Tudo em Markdown em `docs/`, em português de Portugal, curto e em tabelas. Diagramas UML em texto (PlantUML ou Mermaid).
+- E2: `requisitos.md`, `casos-de-uso.md`, `rastreabilidade.md`, `requisitos-rejeitados.md`, `diario-engenharia.md`.
+- **Requisito:** ID, título, descrição ("O sistema deve…"; "deveria" se for desejável), fonte (US-xx do E1 ou stakeholder Sx), prioridade MoSCoW e critério "Dado… quando… então…", com pelo menos um caso-limite ou de erro. RNF sempre com número e unidade.
+- **Palavras proibidas em requisitos:** rápido, fácil, intuitivo, amigável, eficiente, robusto, seguro, flexível, adequado, sempre, se possível, etc., e/ou.
+- **IDs nunca se reutilizam.** Um requisito retirado deixa o seu número livre (ex.: RNF06).
+- **Caso de uso:** nome com verbo + objeto, objetivo, atores, pré-condições, fluxo principal numerado, fluxos alternativos com o passo onde começam (ex.: "2a."), pós-condições, requisitos. Sem descrever a interface ("clica no botão").
+- Cada alteração a um requisito atualiza a matriz em `docs/rastreabilidade.md` e os casos de uso que o citam.
+- Os valores das regras de negócio estão em `docs/requisitos.md` (secção 3.1). Confirma-os antes de escrever requisitos, casos de uso ou testes.
+
+## Uso de IA
+- **Nunca apresentar como "decisão do grupo" algo que o grupo não decidiu.** Perguntas em aberto ficam como perguntas; não se escrevem decisões nos documentos sem confirmação de um elemento.
+- Cada sessão de IA que produza requisitos, casos de uso ou testes fica no `docs/diario-engenharia.md`, registada por quem a fez: o prompt, um resumo da resposta e a decisão.
+- **Agente: escreve tu a entrada do diário, na mesma sessão.** Quando o elemento aceitar, rejeitar ou reescrever o que propuseste para requisitos, casos de uso ou testes, acrescenta no fim do diário, no ramo dele, uma entrada com o título "DD/MM/AAAA — Nome — tema" e os campos Ferramenta (ferramenta e modelo), Prompt (o pedido do elemento, copiado ou resumido), Resumo da resposta e Decisão (tabela proposta | decisão | razão). A decisão é a que o elemento disse; se ainda não decidiu, não escrevas a entrada. Mostra-lhe a entrada antes do commit. As propostas rejeitadas ou reescritas vão para `docs/requisitos-rejeitados.md` (ID | texto da IA | decisão | razão | versão final).
+- Não colar em documentos texto da IA sem revisão. Só dados fictícios em prompts, código e documentos; nunca segredos.
+
+## Git
+- Cada elemento trabalha no seu ramo (`duarte_branch`, `miguel_branch`, `gabriel_branch`) e faz os seus próprios commits: o histórico do Git conta para a nota individual. Não fazer commits no trabalho de outro elemento.
+- Commits pequenos, um por bloco lógico, com mensagens como "docs(E2): …". Commits com ajuda de IA levam a linha `Co-Authored-By`.
+- Tudo entra na `main` por PR revisto e aprovado por outro elemento.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
