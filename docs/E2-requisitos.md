@@ -170,9 +170,31 @@ _Por preencher._
 
 #### UC04 — Registar entrada por QR e marcar presença
 
-<!-- Responsável: Miguel. -->
+| | |
+| --- | --- |
+| Atores | Funcionário (lê o QR); Aluno (apresenta o QR) |
+| Objetivo | O funcionário lê o QR do aluno e o sistema regista a entrada (ou a saída), ou recusa-a com o motivo, e marca a presença na sessão em que o aluno está inscrito. |
+| Pré-condições | O funcionário tem sessão iniciada. O aluno tem conta ativa e um QR atribuído. |
+| Pós-condições | Fica registada uma entrada, uma saída ou uma recusa com motivo. Numa entrada dentro da janela de presença, a sessão do aluno fica com "Presente". |
+| Requisitos | RF13, RF28; RN09, RN13; RNF02, RNF18 |
 
-_Por preencher._
+**Fluxo principal**
+1. O aluno mostra o QR e o funcionário lê-o no leitor.
+2. O sistema identifica o aluno e verifica que a assinatura está em dia.
+3. O sistema verifica que há menos de 15 alunos dentro do ginásio.
+4. O sistema regista a entrada.
+5. O sistema procura a sessão em que o aluno está inscrito e cuja leitura cai entre 15 min antes do início e o fim, e marca "Presente".
+6. O sistema mostra o nome do aluno, "Entrada registada" e a sessão.
+
+**Fluxos alternativos**
+- 1a. A câmara não está disponível: o funcionário escreve o token do QR à mão e o fluxo segue no passo 2.
+- 2a. O QR não corresponde a nenhum aluno ativo: o sistema recusa e regista "QR desconhecido".
+- 2b. A assinatura está em atraso, pendente ou não existe: o sistema recusa e regista o motivo.
+- 2c. A última leitura do aluno nesse dia foi uma entrada: o sistema regista a saída e termina. A saída não verifica pagamento nem lotação.
+- 2d. O mesmo QR é lido outra vez em menos de 60 segundos: o sistema devolve o registo anterior e não cria outro.
+- 3a. Já há 15 alunos dentro: o sistema recusa e regista "Lotação máxima". Quando um aluno sai, a entrada seguinte é aceite.
+- 5a. A leitura é anterior a 15 min antes do início (por exemplo, às 09:44:59 para uma sessão das 10:00): a entrada fica registada e a presença não é marcada.
+- 5b. O aluno não está inscrito em nenhuma sessão: a entrada fica registada, sem presença (sala livre).
 
 #### UC05 — Acompanhar sessão (instrutor)
 
