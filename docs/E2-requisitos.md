@@ -143,9 +143,30 @@ _Por preencher._
 
 #### UC03 — Cancelar inscrição e reatribuir vaga
 
-<!-- Responsável: Miguel. -->
+| | |
+| --- | --- |
+| Atores | Aluno (cancela e, depois, o primeiro da lista de espera); Agendador (expira as ofertas); Serviço de email |
+| Objetivo | O aluno cancela a inscrição e a vaga libertada é oferecida, por email e com prazo, ao primeiro da lista de espera. |
+| Pré-condições | O aluno tem sessão iniciada e uma inscrição numa sessão que começa daí a mais de 2 h. |
+| Pós-condições | A inscrição fica "Cancelada" e deixa de contar para o limite semanal. Se havia lista de espera, o primeiro recebe uma oferta válida durante 2 h e a vaga fica reservada. Se não havia, a sessão passa a ter um lugar livre. |
+| Requisitos | RF09, RF10, RF11, RF12; RN03 a RN07; RNF03, RNF04, RNF05, RNF07 |
 
-_Por preencher._
+**Fluxo principal**
+1. O aluno abre as suas inscrições e escolhe "Cancelar" numa sessão.
+2. O sistema cancela a inscrição e liberta o lugar, numa só transação com bloqueio da sessão.
+3. O sistema escolhe o primeiro da lista de espera, por ordem de chegada, e cria uma oferta válida durante 2 h.
+4. O Serviço de email envia ao aluno em espera, em até 1 minuto, o email com a oferta e o prazo.
+5. O aluno em espera abre a oferta na sua área e clica "Aceitar".
+6. O sistema verifica o prazo e o limite semanal, inscreve-o e fecha a oferta como "Aceite".
+
+**Fluxos alternativos**
+- 1a. A sessão começa daí a 2 h ou menos: o sistema recusa o cancelamento e mostra "Já não é possível cancelar (faltam menos de 2 h)".
+- 3a. A lista de espera está vazia: o lugar fica livre e a sessão mostra "1 lugar livre".
+- 3b. O primeiro da lista tem a assinatura em atraso: o sistema salta-o e faz a oferta ao seguinte.
+- 5a. O aluno em espera clica "Recusar": sai da lista de espera e a oferta passa ao seguinte, em até 1 minuto.
+- 5b. O prazo de 2 h termina sem resposta: o Agendador marca a oferta "Expirada", o aluno sai da lista e o seguinte recebe a oferta, em até 1 minuto. Se já não houver ninguém, a sessão passa a "1 lugar livre".
+- 6a. O aluno tenta aceitar às 12:00:00 ou depois de uma oferta enviada às 10:00: o sistema recusa com "A oferta expirou", mesmo que o Agendador ainda não a tenha processado.
+- 6b. O aluno atingiu o limite semanal entre a oferta e a resposta: o sistema recusa com "Limite semanal atingido" e a oferta passa ao seguinte.
 
 #### UC04 — Registar entrada por QR e marcar presença
 
