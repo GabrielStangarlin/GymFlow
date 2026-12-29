@@ -236,19 +236,23 @@ Valores decididos pelo grupo e usados nos requisitos funcionais da secção 2.
 
 | ID | Regra | Valor | Usada em |
 | --- | --- | --- | --- |
-| RN01 | **Limite semanal.** Cada sessão da semana (segunda a domingo) em que o aluno tem inscrição ativa ou falta conta uma vez para o limite do plano. Inscrições canceladas, pelo aluno ou pelo ginásio, não contam. | Limite do plano: 1 ou mais, ou ilimitado | RF07, RF08, RF12 |
-| RN02 | **Elegibilidade.** Só alunos com assinatura em dia se inscrevem ou entram na lista de espera; na oferta de vaga, quem estiver em atraso é saltado. | Em atraso, Pendente ou Terminada: recusa | RF07, RF08, RF10 |
-| RN03 | **Lotação.** Inscrições ativas mais ofertas pendentes não excedem a lotação da aula. | Lotação da aula | RF06, RF07, RF10 |
+| RN01 | **Limite semanal.** Cada sessão em que o aluno tem inscrição ativa, presente ou falta conta uma vez para o limite do plano, na semana (segunda a domingo) em que a sessão se realiza. Inscrições canceladas, pelo aluno ou pelo ginásio, não contam. Aplica-se também ao oferecer e ao aceitar uma vaga; quem é saltado por ter atingido o limite mantém o lugar na lista. | Limite do plano: 1 a 7, ou ilimitado | RF07, RF08, RF10, RF12 |
+| RN02 | **Elegibilidade.** Só alunos com assinatura em dia se inscrevem ou entram na lista de espera; na oferta de vaga, quem estiver em atraso ou tiver atingido o limite semanal (RN01) é saltado e mantém o lugar na lista. As duas verificações repetem-se quando alguém aceita a oferta. | Em atraso, Pendente ou Terminada: recusa | RF07, RF08, RF10, RF12 |
+| RN03 | **Lotação.** Inscrições ativas e presentes mais ofertas pendentes não excedem a lotação da aula. | Lotação da aula | RF06, RF07, RF10 |
 | RN04 | **Ordem da fila.** Por data e hora de entrada na lista de espera. | Primeiro a entrar, primeiro a ser servido | RF08, RF10, RF11 |
-| RN05 | **Prazo da oferta.** A oferta é válida durante 2 h a partir do envio, ou até ao início da sessão, se for antes, e reserva a vaga nesse período. Depois do início da sessão não se fazem ofertas. | 2 h, até ao início da sessão | RF10, RF11, RF12 |
+| RN05 | **Prazo da oferta.** A oferta é válida durante 2 h a partir da criação da oferta, ou até ao início da sessão, se for antes, e reserva a vaga nesse período. Depois do início da sessão não se fazem ofertas. | 2 h, até ao início da sessão | RF10, RF11, RF12 |
 | RN06 | **Recusa ou expiração.** O aluno sai da lista de espera dessa sessão e a oferta passa ao seguinte. | Sai da fila | RF11, RF12 |
 | RN07 | **Cancelamento.** O aluno cancela a inscrição até 2 h antes do início; depois disso é recusado. | 2 h | RF09, RF17 |
-| RN08 | **Horário do aluno.** O aluno vê as sessões não canceladas da semana, de segunda a domingo. | 1 semana | RF06 |
-| RN09 | **Presença pelo QR.** A entrada marca presença na sessão em que o aluno está inscrito, se a leitura ocorrer entre 15 min antes do início e o fim da sessão. | -15 min até ao fim | RF13 |
+| RN08 | **Horário do aluno.** O aluno vê as sessões não canceladas das 4 semanas seguintes, uma semana de cada vez, de segunda a domingo. | 4 semanas, uma de cada vez | RF06 |
+| RN09 | **Presença pelo QR.** A entrada marca presença na sessão em que o aluno está inscrito, se a leitura ocorrer entre 15 min antes do início e o fim da sessão. Em duas sessões seguidas, a leitura marca a primeira; a segunda é marcada à mão pelo instrutor (RF15). | -15 min até ao fim | RF13, RF15 |
 | RN10 | **Falta.** Até 15 min depois do fim da sessão, o inscrito sem presença fica com falta. A falta conta para o limite semanal (RN01). | 15 min | RF16, RF07 |
 | RN11 | **Atraso de pagamento.** A assinatura paga até uma data anterior a 2 dias antes de hoje é terminada com o motivo "Em atraso". | 2 dias | RF21 |
 | RN12 | **Horizonte de sessões.** Geram-se sessões para as 4 semanas seguintes, sem duplicados. | 4 semanas | RF02, RF03 |
-| RN13 | **Lotação máxima do ginásio.** A entrada é recusada quando já há 15 alunos dentro (entradas sem saída). | 15 alunos | RF28 |
+| RN13 | **Lotação máxima do ginásio.** A entrada é recusada quando já há 15 alunos dentro (alunos que entraram hoje e ainda não saíram). | 15 alunos | RF28 |
+| RN14 | **Leitura repetida.** Ler o mesmo QR outra vez em menos de 60 s não cria outro registo. | 60 s | RF28 |
+| RN15 | **Entrada e saída.** Se a última leitura do aluno nesse dia foi uma entrada, a seguinte é uma saída. | Entrada seguida de saída | RF28 |
+| RN16 | **Limite para inscrever.** A inscrição e a entrada na lista de espera são aceites até a sessão começar. | Até ao início da sessão | RF07, RF08, RF17 |
+| RN17 | **Limites da aula.** A aula tem lotação de 1 a 15 e dura de 15 a 180 min. | 1 a 15 · 15 a 180 min | RF02 |
 
 ---
 
