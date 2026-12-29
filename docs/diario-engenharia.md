@@ -63,3 +63,25 @@ Antes de responder, faz-me até 5 perguntas.
 | RF31: ocupação e número de alunos em espera | Aceite | Novo RF29. |
 | RNF16: lista de espera só com o número de alunos | Aceite | Junta-se ao RNF16 existente. |
 | RNF20 e RNF21: desempenho e interações do instrutor | Reescrito | Alargam o RNF01 e o RNF09, em vez de criar requisitos novos. |
+
+---
+
+## 29/12/2026 — Miguel — Regras, RNF e UC03/UC04 com as decisões de 28/12
+
+**Ferramenta:** Claude Code (Sonnet 5.5).
+
+**Prompt** (resumo): "Quero começar a trabalhar nas issues #18 e #20 da E3. Lê-as e diz-me o que fazer hoje; depois faz as edições." O pedido foi aplicar a `docs/requisitos.md` e a `docs/casos-de-uso.md` as decisões do grupo de 28/12 (issue #18) e as tarefas do bloco de 29/12 da issue #20.
+
+**Resumo da resposta:** a IA leu as duas issues e propôs o texto de 7 regras alteradas (RN01, RN02, RN03, RN05, RN08, RN09, RN13) e 4 regras novas (RN14 a RN17), a correção de 3 RNF (RNF01, RNF05, RNF07) e as alterações ao UC03 e ao UC04. Confirmou que as RN14 e RN15 coincidem com os fluxos 2d e 2c do UC04. Não decidiu a pergunta do RF12 (quem é recusado por limite continua na lista?): deixou o fluxo 6b do UC03 como estava.
+
+**Decisão** (revisão do diff pelo Miguel, que aceitou o texto como está):
+
+| Proposta | Decisão | Razão |
+| --- | --- | --- |
+| RN01, RN02, RN03, RN05, RN08, RN09, RN13 reescritas | Aceite | Aplicam as decisões 1, 2, 5, 7, 8, 9 e 14 de 28/12. |
+| RN14 a RN17 novas | Aceite | RN14 e RN15 vinham só do UC04; RN16 e RN17 aplicam as decisões 10, 6 e 14. |
+| RNF01: 30 para 15 inscritos | Aceite | Decisão 6 (lotação máxima 15). |
+| RNF05: exatamente 1 dos 20 pedidos aceite | Aceite | Pedido do #20: o critério anterior passava com zero inscritos. |
+| RNF07: token só na ativação de conta | Aceite | Decisão 11 (a oferta responde-se na área do aluno). |
+| UC03 e UC04 alterados | Aceite | Decisões 1, 2, 5, 7 e 8. |
+| Fluxo 6b do UC03 (RF12) | Por decidir | Pergunta em aberto da secção 5 do #18; escreve-se depois da resposta do grupo. |
