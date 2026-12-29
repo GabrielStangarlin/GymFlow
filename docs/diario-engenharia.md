@@ -85,3 +85,22 @@ Antes de responder, faz-me até 5 perguntas.
 | RNF07: token só na ativação de conta | Aceite | Decisão 11 (a oferta responde-se na área do aluno). |
 | UC03 e UC04 alterados | Aceite | Decisões 1, 2, 5, 7 e 8. |
 | Fluxo 6b do UC03 (RF12) | Por decidir | Pergunta em aberto da secção 5 do #18; escreve-se depois da resposta do grupo. |
+
+---
+
+## 29/12/2026 — Miguel — Estratégia de testes (rascunho)
+
+**Ferramenta:** Claude Code (Sonnet 5.5).
+
+**Prompt** (resumo): "Escreve tu o rascunho da estratégia de testes; eu aprovo e depois reviso." O pedido seguiu a tarefa do #20: tipos de teste, critérios de entrada e de saída, modelo da tabela de casos e onde corre cada tipo, em duas páginas no máximo.
+
+**Resumo da resposta:** a IA leu o `phpunit.xml` e a lista de testes do protótipo (só testes de funcionalidade, SQLite em memória) e escreveu `docs/plano-de-testes.md` com seis secções: âmbito, cinco tipos de teste (unitário, funcionalidade, concorrência em MySQL, carga, manual), critérios de entrada e de saída, modelo da tabela de casos com o exemplo do RF09, regra de três valores por limite e perguntas em aberto. Não escolheu a ferramenta de carga nem a forma de simular a mudança de hora: ficaram como perguntas para o grupo.
+
+**Decisão** (o Miguel aprovou o rascunho; a revisão final do texto é dele):
+
+| Proposta | Decisão | Razão |
+| --- | --- | --- |
+| Estrutura do plano e tipos de teste | Aceite | Segue o pedido do #20 e o que o protótipo já tem. |
+| Concorrência (RNF05) só em MySQL | Aceite | O SQLite em memória não tem bloqueio de sessão; a justificação completa fica no ADR-004. |
+| Critério de saída: 100 % dos RF Must com casos | Aceite | Proposta da IA; o Miguel aprovou-a e pode ser ajustada na revisão. |
+| Ferramenta de carga e simulação da mudança de hora | Por decidir | Perguntas em aberto para o grupo, no #18. |
