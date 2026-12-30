@@ -104,3 +104,23 @@ Antes de responder, faz-me até 5 perguntas.
 | Concorrência (RNF05) só em MySQL | Aceite | O SQLite em memória não tem bloqueio de sessão; a justificação completa fica no ADR-004. |
 | Critério de saída: 100 % dos RF Must com casos | Aceite | Proposta da IA; o Miguel aprovou-a e pode ser ajustada na revisão. |
 | Ferramenta de carga e simulação da mudança de hora | Por decidir | Perguntas em aberto para o grupo, no #18. |
+
+---
+
+## 30/12/2026 — Miguel — Diagrama de estados da Inscrição
+
+**Ferramenta:** Claude Code (Sonnet 5.6).
+
+**Prompt:** "Faz me o rascunho dos estados", a partir da tarefa de 30/12 da issue #20.
+
+**Resumo da resposta:** a IA leu os requisitos e os casos de uso e escreveu `docs/desenho/estados.md`: diagrama em Mermaid com os estados Ativa, Cancelada, Presente e Falta, tabela de estados, tabela de transições ligadas a requisitos e regras, e três perguntas em aberto. Não fez o diagrama da Oferta, que é opcional.
+
+**Decisão** (o Miguel aprovou o rascunho e depois as três sugestões da IA; as duas primeiras falta o grupo confirmar):
+
+| Proposta | Decisão | Razão |
+| --- | --- | --- |
+| Diagrama com quatro estados e respetivas transições | Aceite | Segue o ponto de partida da issue #20 e os requisitos. |
+| Lista de espera e oferta fora dos estados da Inscrição | Aceite | Só há inscrição quando o aluno ocupa um lugar. |
+| "Presente" passa a "Cancelada" se a sessão for cancelada antes do início | Aceite | Uma aula que não se realizou não deve contar para o limite semanal. |
+| Permitir nova inscrição depois de cancelar, como novo registo | Aceite | A inscrição cancelada mantém-se. |
+| Não acrescentar a anulação de uma presença marcada por engano | Aceite | Nenhum requisito o pede. |
