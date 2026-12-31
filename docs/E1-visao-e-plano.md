@@ -112,7 +112,7 @@ quadrantChart
 | R10 | Técnico    | A câmara só funciona em `localhost`/HTTPS → a demonstração do QR falha na defesa                                                                                     | 2   | 3   | 6    | Ensaiar no equipamento da defesa; túnel HTTPS preparado; introdução manual do token como recurso                       | Gabriel |
 | R11 | Equipa     | A maioria dos commits até ao E1 é de um só elemento → nota individual reduzida para os outros                                                                         | 3   | 3   | 9    | Cada elemento faz os seus commits; tarefas atribuídas por nome no backlog; PR obrigatório                               | Duarte  |
 | R12 | Processo   | O protótipo foi feito antes dos requisitos e dos testes → partes do sistema sem rastreabilidade                                                                       | 3   | 2   | 6    | Casos de uso escolhidos na parte nova; a parte existente recebe requisitos e testes de regressão retroativos             | Gabriel |
-| R13 | Calendário | O pedido de mudança chega a 13–14/1 e o sprint 2 tem ~11 dias, em época de avaliações de outras UC                                                                    | 3   | 2   | 6    | Matriz de rastreabilidade sempre atualizada para a análise de impacto; os itens Could do sprint 2 servem de folga       | Duarte  |
+| R13 | Calendário | O pedido de mudança chega a 21/1 e o sprint 2 tem 2 dias (21 e 22/1), em época de avaliações de outras UC                                                                    | 3   | 2   | 6    | Matriz de rastreabilidade sempre atualizada para a análise de impacto; os itens Could do sprint 2 servem de folga       | Duarte  |
 
 ---
 
@@ -123,7 +123,7 @@ quadrantChart
 ### 4.1 Contexto que condiciona a escolha
 
 1. **Os testes têm de ser desenhados antes do código**, a partir dos requisitos.
-2. **Calendário fixo:** E1 (22/11), E2 (06/12), E3 (10/01/2027), sprint 1 (a partir de 11/01/2027), E4 (22/01/2027), pedido de mudança (13–14/1), sprint 2 (até 25/1), defesa (27–28/1).
+2. **Calendário fixo:** E1 (22/11), E2 (06/12), E3 (10/01/2027), sprint 1 (11/01 a 20/01/2027), pedido de mudança (21/01/2027, turma A), sprint 2 (21/01 a 22/01/2027), E4 (22/01/2027), defesa (27–28/1).
 3. **Pedido de mudança garantido** a meio da construção, a absorver sem partir o que funciona.
 4. **O código é gerado por IA**, e a sua qualidade depende dos artefactos dados como contexto.
 5. **Já existe um protótipo** a modificar, por isso os testes de regressão são essenciais.
@@ -156,7 +156,7 @@ flowchart LR
 
 | Alternativa | Porque não serve neste contexto                                                                                                                                                                                            |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cascata     | Uma única entrega no fim: o pedido de mudança chega a 13–14/1 com código já feito (3) e obrigaria a voltar às fases anteriores; também não prevê a evolução de um sistema existente (5).                                  |
+| Cascata     | Uma única entrega no fim: o pedido de mudança chega a 21/1 com código já feito (3) e obrigaria a voltar às fases anteriores; também não prevê a evolução de um sistema existente (5).                                  |
 | Espiral     | Os riscos técnicos mais incertos (câmara no browser, filas de email, agendador) já foram eliminados pelo protótipo; os ciclos são fixados pelo calendário (2) e não pela análise de riscos; a análise formal em cada volta pesa numa equipa de três a tempo parcial (6). |
 
 Da Espiral aproveita-se a revisão do registo de riscos no início de cada entrega e de cada sprint.
@@ -183,7 +183,7 @@ Da Espiral aproveita-se a revisão do registo de riscos no início de cada entre
 | 12 | US-11 | Como **funcionário**, quero ler o QR do aluno e o sistema registar a entrada (ou recusá-la com o motivo) e marcar presença na sessão a decorrer.  | Must   | 5   | 2      |
 | 13 | US-12 | Como **instrutor**, quero ver as minhas próximas sessões com inscritos e presenças, para preparar a aula.                                        | Should | 3   | 2      |
 | 14 | US-13 | Como **instrutor**, quero marcar manualmente a presença de um inscrito, para os casos em que o QR não foi lido.                                  | Should | 2   | 2      |
-| 15 | US-15 | Como **instrutor**, quero que os inscritos sem presença fiquem como "falta" no fim da sessão, para ter histórico de faltas.                     | Could  | 3   | 2      |
+| 15 | US-15 | Como **instrutor**, quero que os inscritos sem presença fiquem como "falta" no fim da sessão, para ter histórico de faltas.                     | Should | 3   | 2      |
 | 16 | US-23 | Como **funcionário**, quero inscrever ou cancelar um aluno numa sessão a partir do CRM, para ajudar quem não usa a área do aluno.               | Could  | 3   | 2      |
 | 17 | US-22 | Como **dono do ginásio**, quero ver no dashboard a ocupação por aula e a taxa de faltas, para ajustar o horário.                                 | Could  | 5   | 2      |
 
