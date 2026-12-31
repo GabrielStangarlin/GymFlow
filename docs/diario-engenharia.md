@@ -63,3 +63,25 @@ Antes de responder, faz-me até 5 perguntas.
 | RF31: ocupação e número de alunos em espera | Aceite | Novo RF29. |
 | RNF16: lista de espera só com o número de alunos | Aceite | Junta-se ao RNF16 existente. |
 | RNF20 e RNF21: desempenho e interações do instrutor | Reescrito | Alargam o RNF01 e o RNF09, em vez de criar requisitos novos. |
+
+---
+
+## 31/12/2026 — Duarte — Requisitos, UC01/UC02, classes, ADR-002/ADR-004, sequências e casos de teste (E3)
+
+**Ferramenta:** Claude Code (Sonnet 5.5).
+
+**Prompt** (resumo): "puxas as atualizações feitas pelos meus colegas, e faz tudo o que me pertence". A IA leu a issue #19 (E3 — Duarte), a #18 e os documentos da `main`, perguntou as decisões que eram do Duarte e depois escreveu as peças.
+
+**Resumo da resposta:** a IA propôs e escreveu (1) as correções de datas do E1; (2) a aplicação das decisões 1 a 15 de 28/12 a RF01, RF02, RF04 a RF08, RF10 a RF13, RF15 a RF17, RF19, RF21, RF26 a RF28; (3) o UC01 e o UC02; (4) o glossário e o diagrama de classes (versão 1); (5) o ADR-002 e o ADR-004; (6) as sequências do UC01 e do UC02; (7) os casos de teste do UC01 e do UC02; (8) os casos do RF27, escritos por um subagente que só leu os documentos (a IA principal já tinha lido o código nessa sessão); (9) a revisão do PR #22 do Miguel.
+
+**Decisão** (o Duarte respondeu às perguntas da IA; o resto fica por confirmar):
+
+| Proposta | Decisão | Razão |
+| --- | --- | --- |
+| Sprints: sprint 1 de 11 a 20/01 e sprint 2 de 21 a 22/01 | Aceite pelo Duarte; falta o grupo (#18) | O pedido de mudança é a 21/01 e a E4 a 22/01. |
+| RF05: recusar a desativação do instrutor com sessões futuras | Aceite pelo Duarte; falta o grupo (#18) | Ninguém fica sem instrutor e nenhum aluno perde uma aula por engano. |
+| ADR-002: opção B, três classes | Aceite pelo Duarte; falta o grupo | RN01 e RN03 passam a contagens simples e o diagrama de estados mantém 4 estados. |
+| ADR-004: opção A, bloquear a sessão | Aceite pelo Duarte; falta o grupo | Cobre as quatro operações que mudam os lugares e é o padrão do protótipo. |
+| RF06: "4 semanas" = semana atual e as 3 seguintes | Aceite pelo Duarte; falta o grupo | A IA escolheu para ficar coerente com as 4 sessões do RF03; o Duarte confirmou. |
+| RF02: o funcionário pode trocar o instrutor de uma aula | Aceite pelo Duarte; falta o grupo | A IA acrescentou para a mensagem do RF05 ter uma saída; o Duarte confirmou. |
+| Casos de teste do RF27 (27 casos, 14 dúvidas) | Por rever pelo Duarte | Escritos a partir do requisito; não verificados contra o código. |
