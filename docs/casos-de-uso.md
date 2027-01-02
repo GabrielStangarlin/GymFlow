@@ -112,26 +112,26 @@ Para ver o diagrama: extensão PlantUML do VS Code ou o servidor em plantuml.com
 | --- | --- |
 | Atores | Aluno (cancela e, depois, o primeiro da lista de espera); Agendador (expira as ofertas); Serviço de email |
 | Objetivo | O aluno cancela a inscrição e a vaga libertada é oferecida, por email e com prazo, ao primeiro da lista de espera. |
-| Pré-condições | O aluno tem sessão iniciada e uma inscrição numa sessão que começa daí a mais de 2 h. |
+| Pré-condições | O aluno tem sessão iniciada e uma inscrição numa sessão que começa daí a 2 h ou mais. |
 | Pós-condições | A inscrição fica "Cancelada" e deixa de contar para o limite semanal. Se havia lista de espera, o primeiro recebe uma oferta válida até ao fim do prazo (RN05) e a vaga fica reservada. Se não havia, a sessão passa a ter um lugar livre. |
-| Requisitos | RF09, RF10, RF11, RF12; RN01, RN02, RN03, RN04, RN05, RN06, RN07; RNF03, RNF04, RNF05, RNF07, RNF10, RNF11 |
+| Requisitos | RF09, RF10, RF11, RF12; RN01, RN02, RN03, RN04, RN05, RN06, RN07; RNF03, RNF04, RNF05, RNF10, RNF11 |
 
 **Fluxo principal**
 1. O aluno pede para cancelar a sua inscrição numa sessão.
 2. O sistema cancela a inscrição e liberta o lugar, numa só transação com bloqueio da sessão.
-3. O sistema escolhe o primeiro da lista de espera, por ordem de chegada, e cria uma oferta válida até ao fim do prazo: 2 h, ou o início da sessão, se for antes (RN05).
+3. O sistema escolhe o primeiro da lista de espera, por ordem de chegada, e cria uma oferta válida até ao fim do prazo: 2 h contadas desde a criação da oferta, ou o início da sessão, se for antes (RN05).
 4. O Serviço de email envia ao aluno em espera, em até 1 minuto, o email com a oferta e o prazo.
 5. O aluno em espera abre a oferta na sua área e aceita-a.
 6. O sistema verifica o prazo e o limite semanal, inscreve-o e fecha a oferta como "Aceite".
 
 **Fluxos alternativos**
-- 1a. A sessão começa daí a 2 h ou menos: o sistema recusa o cancelamento e mostra "Já não é possível cancelar (faltam menos de 2 h)".
+- 1a. A sessão começa daí a menos de 2 h (por exemplo, o cancelamento às 14:00:01 para uma sessão das 16:00): o sistema recusa o cancelamento e mostra "Já não é possível cancelar (faltam menos de 2 h)". A exatamente 2 h (14:00:00) o cancelamento é aceite (RN07).
 - 3a. A lista de espera está vazia: o lugar fica livre e a sessão mostra "1 lugar livre".
-- 3b. O primeiro da lista tem a assinatura em atraso: o sistema salta-o e faz a oferta ao seguinte.
+- 3b. O primeiro da lista tem a assinatura em atraso ou já atingiu o limite semanal (RN01, RN02): o sistema salta-o, mantém o seu lugar na lista e faz a oferta ao seguinte.
 - 5a. O aluno em espera recusa a oferta: sai da lista de espera e a oferta passa ao seguinte, em até 1 minuto.
 - 5b. O prazo de 2 h termina sem resposta: o Agendador marca a oferta "Expirada", o aluno sai da lista e o seguinte recebe a oferta, em até 1 minuto. Se já não houver ninguém, a sessão passa a "1 lugar livre".
 - 5c. A sessão começa antes de o prazo terminar: a oferta expira no início da sessão e o sistema não faz mais ofertas (RF11).
-- 6a. O prazo já terminou (por exemplo, às 12:00:00, numa oferta enviada às 10:00): o sistema recusa com "A oferta expirou", mesmo que o Agendador ainda não a tenha processado.
+- 6a. O prazo já terminou (por exemplo, às 12:00:00, numa oferta criada às 10:00): o sistema recusa com "A oferta expirou", mesmo que o Agendador ainda não a tenha processado.
 - 6b. O aluno atingiu o limite semanal entre a oferta e a resposta: o sistema recusa com "Limite semanal atingido" e a oferta passa ao seguinte.
 
 ### UC04 — Registar entrada por QR e marcar presença
@@ -142,12 +142,12 @@ Para ver o diagrama: extensão PlantUML do VS Code ou o servidor em plantuml.com
 | Objetivo | O funcionário lê o QR do aluno e o sistema regista a entrada (ou a saída), ou recusa-a com o motivo, e marca a presença na sessão em que o aluno está inscrito. |
 | Pré-condições | O funcionário tem sessão iniciada. O aluno tem conta ativa e um QR atribuído. |
 | Pós-condições | Fica registada uma entrada, uma saída ou uma recusa com motivo. Numa entrada dentro da janela de presença, a sessão do aluno fica com "Presente". |
-| Requisitos | RF13, RF28; RN09, RN13; RNF02, RNF11, RNF18 |
+| Requisitos | RF13, RF28; RN09, RN13, RN14, RN15; RNF02, RNF11, RNF18 |
 
 **Fluxo principal**
 1. O aluno mostra o QR e o funcionário lê-o no leitor.
 2. O sistema identifica o aluno e verifica que a assinatura está em dia.
-3. O sistema verifica que há menos de 15 alunos dentro do ginásio.
+3. O sistema verifica que há menos de 15 alunos dentro do ginásio, isto é, que entraram hoje e ainda não saíram (RN13).
 4. O sistema regista a entrada.
 5. O sistema procura a sessão em que o aluno está inscrito e cuja leitura cai entre 15 min antes do início e o fim, e marca "Presente".
 6. O sistema mostra o nome do aluno, "Entrada registada" e a sessão.
@@ -161,6 +161,7 @@ Para ver o diagrama: extensão PlantUML do VS Code ou o servidor em plantuml.com
 - 3a. Já há 15 alunos dentro: o sistema recusa e regista "Lotação máxima". Quando um aluno sai, a entrada seguinte é aceite.
 - 5a. A leitura é anterior a 15 min antes do início (por exemplo, às 09:44:59 para uma sessão das 10:00): a entrada fica registada e a presença não é marcada.
 - 5b. O aluno não está inscrito em nenhuma sessão: a entrada fica registada, sem presença (sala livre).
+- 5c. O aluno está inscrito em duas sessões seguidas: o sistema marca "Presente" na primeira e o instrutor marca a segunda à mão (RN09, RF15).
 
 ### UC05 — Acompanhar sessão (instrutor)
 
