@@ -124,3 +124,21 @@ Antes de responder, faz-me até 5 perguntas.
 | "Presente" passa a "Cancelada" se a sessão for cancelada antes do início | Aceite | Uma aula que não se realizou não deve contar para o limite semanal. |
 | Permitir nova inscrição depois de cancelar, como novo registo | Aceite | A inscrição cancelada mantém-se. |
 | Não acrescentar a anulação de uma presença marcada por engano | Aceite | Nenhum requisito o pede. |
+
+---
+
+## 02/01/2027 — Miguel — Diagrama de sequência do UC03
+
+**Ferramenta:** Claude Code (Sonnet 5.6).
+
+**Prompt:** preparar o diagrama de sequência do UC03, a tarefa de 02/01 da issue #20.
+
+**Resumo da resposta:** a IA leu o UC03 e os estados do ramo `miguel_branch` e, do ramo do Duarte (PR #23), as classes, a sequência do UC02, os ADR-002 e ADR-004 e o RF09 a RF12. Escreveu `docs/desenho/sequencia-UC03.md`: quatro diagramas (cancelar, oferecer a vaga, aceitar ou recusar, expirar), a tabela de operações e três perguntas em aberto. Não verificou se o Mermaid é desenhado sem erros.
+
+**Decisão** (o Miguel disse "Aceito tudo"; as respostas às perguntas em aberto falta o grupo confirmar):
+
+| Proposta | Decisão | Razão |
+| --- | --- | --- |
+| Quatro diagramas e tabela de operações | Aceite | Cobrem os fluxos pedidos na issue #20. |
+| Quem é recusado ao aceitar (limite ou pagamento em atraso) mantém o lugar na lista | Aceite | No limite, segue a proposta de 29/12. No atraso, a IA aplicou o mesmo. |
+| Usar as classes do PR #23, ainda fora da `main` | Aceite | Os diagramas de sequência dependem das classes. |
